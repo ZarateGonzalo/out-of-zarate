@@ -6,9 +6,9 @@ Static personal blog. Open [the homepage](docs/index.html) directly; there is no
 
 1. Pull the latest main branch so you have all published snapshots.
 2. Add a uniquely named Markdown file to [posts](posts), such as `the-price-of-attention.md`. Its filename is its permanent slug. Copy the header from an existing essay: title, date (YYYY-MM-DD), and topic (Money, Society, or Power). Write trusted Markdown below the second delimiter.
-3. Push to main. The GitHub Actions workflow builds unseen posts, commits their HTML snapshots back to main, and deploys the docs directory. Locally, use Node 22, run `npm ci` and `npm run build`. You may also upload the contents of docs to any static host.
+3. Push to main. The GitHub Actions workflow builds unseen posts and commits their HTML snapshots back to main without deploying. Locally, use Node 22, run `npm ci` and `npm run build`. You may also upload the contents of docs to any static host.
 
-For first deployment, select **Settings → Pages → Build and deployment → Source → GitHub Actions**. The workflow needs permission to write to main. Re-run it after enabling Pages if needed.
+Hosting is configured separately in Cloudflare. The build command is `npm run build` and the static output directory is `docs`. The snapshot workflow only needs permission to write to main.
 
 Existing essay HTML and its published metadata are never regenerated during normal builds. Editing or deleting the Markdown source does not change a published essay. To deliberately issue a correction, remove just its generated HTML locally and rebuild before committing. Keep docs under version control. Archive, topic, and home pages refresh when their content changes. The front page displays the three newest essays by publication date, not file modification time.
 
