@@ -1,1 +1,51 @@
-﻿*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;background:#020906;color:#d4e9db;font:16px/1.5 Consolas,'Courier New',monospace}body:after{content:'';position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(transparent 0 2px,#00150930 2px 3px);z-index:3}main,header,footer{max-width:1080px;margin:auto}header,footer,.bar,nav{display:flex;align-items:center;justify-content:space-between;gap:20px}header,footer{padding:16px 4%;border-bottom:1px solid #215439}a{color:inherit;text-decoration:none}a:hover,a:focus-visible{color:#82ffb9;text-decoration:underline}h1,h2,h3,.brand,.button{color:#69f5ad}h1,h2,h3,p{margin:0 0 .55em}h1{font-size:clamp(2rem,4.6vw,3.55rem);line-height:1.05;letter-spacing:-.045em}h2{font-size:1.45rem}nav{gap:clamp(.65rem,3vw,2rem)}.brand{font-size:clamp(1rem,2.7vw,2rem);font-weight:bold;letter-spacing:-.05em}.hero{position:relative;isolation:isolate;display:grid;align-content:center;min-height:clamp(260px,31vw,335px);padding:4%;border-bottom:1px solid #205439}.hero:before{content:'';position:absolute;inset:0 0 0 40%;background:linear-gradient(90deg,#020906,transparent 18%),url(hero.png) center/cover;z-index:-1}.hero p{color:#78dda2}.button{display:inline-block;justify-self:start;margin-top:.4rem;padding:6px 14px;border:1px solid;border-radius:2px;background:#07321f;font-weight:bold}section,.archive,article{padding:18px 4%}.cards,.topics{display:grid;grid-template-columns:repeat(3,1fr);gap:3%}.cards img{width:100%;aspect-ratio:2/1;object-fit:cover;border:1px solid #4a956d;border-radius:4px}.cards strong{display:block;max-width:17ch;font-size:clamp(1rem,2.2vw,1.45rem);line-height:1.15}.pattern{margin:14px 3%;padding:0;display:grid;grid-template-columns:54% 46%;align-items:center;border:1px solid #258653}.pattern img{width:100%;height:100%;object-fit:cover}.pattern div{padding:5% 8%;font-size:.95rem}.topics{text-align:center}.topics img{height:55px;max-width:95%;object-fit:contain}.topics h3{margin:0;text-transform:uppercase}.topics p{font-size:.9rem;max-width:24ch;margin:auto}.rule{display:flex;align-items:center;gap:24px;justify-content:center;font-size:1.1rem}.rule:after,.rule:before{content:'';flex:1;height:1px;background:#549e76}.rows a{display:flex;align-items:center;gap:16px;border:1px solid #236344;padding:9px 16px}.rows a+a{border-top:0}.rows time{margin-left:auto;white-space:nowrap;font-size:.85rem}.rows b,.bar>a{color:#68eaa3}.bar{margin-bottom:.5rem}.bar h2{margin:0}.latest,footer{border-top:1px solid #205439}footer{margin-top:52px;color:#74eeac}footer small{color:#c1d6c9}svg{width:23px;height:23px;vertical-align:middle}.archive,article{min-height:50vh}article{max-width:76ch;margin:auto}article img{max-width:100%}article p{margin:1.1em 0}.meta{color:#80bd98}input{width:100%;padding:12px;background:#04140c;color:inherit;border:1px solid #428661;font:inherit;margin-bottom:16px}[hidden]{display:none!important}@media(max-width:600px){header{gap:8px}nav{gap:10px;font-size:.85rem}.hero:before{inset:0;opacity:.44;background-position:right}.hero h1{font-size:2.4rem}.cards{gap:10px}.cards strong{font-size:.87rem}.pattern{grid-template-columns:40% 60%}.pattern div{font-size:.8rem}.pattern h2,.bar h2{font-size:1.1rem}.topics{gap:8px}.topics p,.rows time{font-size:.75rem}.rows a{flex-wrap:wrap;gap:5px 9px}.brand{white-space:nowrap}footer{gap:8px}}
+*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;background:#020906;color:#d4e9db;font:16px/1.5 Consolas,'Courier New',monospace}body:after{content:'';position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(transparent 0 2px,#00150930 2px 3px);z-index:3}main,header,footer{max-width:1080px;margin:auto}header,footer,.bar,nav{display:flex;align-items:center;justify-content:space-between;gap:20px}header,footer{padding:16px 4%;border-bottom:1px solid #215439}a{color:inherit;text-decoration:none}a:hover,a:focus-visible{color:#82ffb9;text-decoration:underline}h1,h2,h3,.brand,.button{color:#69f5ad}h1,h2,h3,p{margin:0 0 .55em}h1{font-size:clamp(2rem,4.6vw,3.55rem);line-height:1.05;letter-spacing:-.045em}h2{font-size:1.45rem}nav{gap:clamp(.65rem,3vw,2rem)}.brand{font-size:clamp(1rem,2.7vw,2rem);font-weight:bold;letter-spacing:-.05em}.hero{position:relative;isolation:isolate;display:grid;align-content:center;min-height:clamp(260px,31vw,335px);padding:4%;border-bottom:1px solid #205439}.hero:before{content:'';position:absolute;inset:0 0 0 40%;background:linear-gradient(90deg,#020906,transparent 18%),url(hero.png) center/cover;z-index:-1}.hero p{color:#78dda2}.button{display:inline-block;justify-self:start;margin-top:.4rem;padding:6px 14px;border:1px solid;border-radius:2px;background:#07321f;font-weight:bold}section,.archive,article{padding:18px 4%}.cards,.topics{display:grid;grid-template-columns:repeat(3,1fr);gap:3%}.cards img{width:100%;aspect-ratio:2/1;object-fit:cover;border:1px solid #4a956d;border-radius:4px}.cards strong{display:block;max-width:17ch;font-size:clamp(1rem,2.2vw,1.45rem);line-height:1.15}.pattern{margin:14px 3%;padding:0;display:grid;grid-template-columns:54% 46%;align-items:center;border:1px solid #258653}.pattern img{display:block;width:100%;height:auto;align-self:center}.pattern div{padding:5% 8%;font-size:.95rem}.topics{text-align:center}.topics img{height:55px;max-width:95%;object-fit:contain}.topics h3{margin:0;text-transform:uppercase}.topics p{font-size:.9rem;max-width:24ch;margin:auto}.rule{display:flex;align-items:center;gap:24px;justify-content:center;font-size:1.1rem}.rule:after,.rule:before{content:'';flex:1;height:1px;background:#549e76}.rows a{display:flex;align-items:center;gap:16px;border:1px solid #236344;padding:9px 16px}.rows a+a{border-top:0}.rows time{margin-left:auto;white-space:nowrap;font-size:.85rem}.rows b,.bar>a{color:#68eaa3}.bar{margin-bottom:.5rem}.bar h2{margin:0}.latest,footer{border-top:1px solid #205439}footer{margin-top:52px;color:#74eeac}footer small{color:#c1d6c9}svg{width:23px;height:23px;vertical-align:middle}.archive,article{min-height:50vh}article{max-width:76ch;margin:auto}article img{max-width:100%}article p{margin:1.1em 0}.meta{color:#80bd98}input{width:100%;padding:12px;background:#04140c;color:inherit;border:1px solid #428661;font:inherit;margin-bottom:16px}[hidden]{display:none!important}@media(max-width:600px){header{gap:8px}nav{gap:10px;font-size:.85rem}.hero:before{inset:0;opacity:.44;background-position:right}.hero h1{font-size:2.4rem}.cards{gap:10px}.cards strong{font-size:.87rem}.pattern{grid-template-columns:40% 60%}.pattern div{font-size:.8rem}.pattern h2,.bar h2{font-size:1.1rem}.topics{gap:8px}.topics p,.rows time{font-size:.75rem}.rows a{flex-wrap:wrap;gap:5px 9px}.brand{white-space:nowrap}footer{gap:8px}}
+/* Fit as many readable cards as the section itself can hold. */
+.cards, .topics {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 1.5rem 1rem;
+}
+.cards strong { font-size: clamp(1rem, 2.2vw, 1.45rem); }
+.topics p { font-size: .9rem; }
+@media (max-width: 600px) {
+  header { flex-wrap: wrap; }
+}
+/* Keep vertical rhythm independent of the horizontal gutters. */
+header { padding-block: .65rem; }
+.hero { min-height: clamp(13.5rem, 30vw, 20rem); padding-block: 1.5rem; }
+.hero + section, .pattern + section, .latest { padding-block: clamp(1rem, 2vw, 1.5rem); }
+.pattern { margin-block: clamp(1rem, 2.5vw, 2rem); }
+.pattern div { padding-block: clamp(1.5rem, 3vw, 2.5rem); line-height: 1.4; }
+.cards img { display: block; margin-bottom: .5rem; }
+.topics img { display: block; margin: 0 auto .4rem; }
+footer { margin-top: clamp(1.5rem, 4vw, 2.75rem); padding-block: 1.25rem; }
+@media (max-width: 600px) {
+  .pattern { grid-template-columns: 1fr; }
+
+  .pattern div { padding-inline: 1rem; }
+}
+/* Give homepage section headings room above and below without changing card spacing. */
+.hero + section, .pattern + section, .latest {
+  padding-top: clamp(1.75rem, 4vw, 3rem);
+}
+.hero + section > h2, .pattern + section > .rule, .latest > .bar {
+  margin-bottom: clamp(1.25rem, 3vw, 2rem);
+}
+.hero p { margin-bottom: clamp(1.5rem, 3.5vw, 2.5rem); }
+.hero { min-height: clamp(16rem, 34vw, 23rem); }
+/* Give the panoramic engraving its own row on smaller tablets.
+   On wider tablets the copy gets more width, so it wraps less. */
+@media (570px <= width <= 740px) {
+  .pattern { grid-template-columns: 1fr; }
+  .pattern div { padding: 1.5rem 5%; font-size: .95rem; }
+  .pattern h2 { font-size: 1.45rem; }
+}
+@media (740px < width <= 1140px) {
+  .pattern { grid-template-columns: 1fr 1fr; }
+  .pattern div { padding: 1.25rem clamp(1.25rem, 2.5vw, 2rem); }
+  .pattern img { mask-image: linear-gradient(to right, black 88%, transparent); }
+}
+/* Match the grid's actual one-column threshold: two 14rem cards + 1rem gap. */
+.pattern + section { container-type: inline-size; }
+@container (width < 29rem) {
+  .topics { padding-block: 1.25rem 1.75rem; }
+}

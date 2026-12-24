@@ -1,8 +1,27 @@
-﻿{
- "social":{"YouTube":"","Instagram":"","TikTok":""},
- "videos":[
- {"id":"heist","title":"The McDonald’s Monopoly Heist","summary":"The promise was simple: buy lunch, peel a sticker, win big. But a game of chance depends on who handles the winning pieces before anyone plays.","url":""},
- {"id":"flight","title":"The Man Who Flew for Free","summary":"An unlimited ticket sounds simple until a passenger takes the word unlimited literally. What happens when the customer and the airline do the math differently?","url":""},
- {"id":"dream","title":"Porn Became the American Dream","summary":"When attention becomes income, the line between working for yourself and working for a platform starts to blur.","url":""}
- ]
+{
+  "social": {
+    "YouTube": "https://www.youtube.com/@out.of.zarate",
+    "Instagram": "https://www.instagram.com/out.of.zarate/",
+    "TikTok": "https://www.tiktok.com/@out.of.zarate"
+  },
+  "videos": [
+    {
+      "id": "heist",
+      "title": "The McDonald’s Monopoly Heist",
+      "summary": "The promise was simple: buy lunch, peel a sticker, win big. But a game of chance depends on who handles the winning pieces before anyone plays.",
+      "url": ""
+    },
+    {
+      "id": "flight",
+      "title": "The Man Who Flew for Free",
+      "summary": "An unlimited ticket sounds simple until a passenger takes the word unlimited literally. What happens when the customer and the airline do the math differently?",
+      "url": ""
+    },
+    {
+      "id": "dream",
+      "title": "Porn Became the American Dream",
+      "summary": "When attention becomes income, the line between working for yourself and working for a platform starts to blur.",
+      "url": ""
+    }
+  ]
 }

@@ -1,4 +1,4 @@
-﻿import fs from 'node:fs';
+import fs from 'node:fs';
 import { marked } from 'marked';
 
 const read = path => fs.readFileSync(path, 'utf8').replace(/^\uFEFF/, '');
@@ -16,7 +16,7 @@ const social = Object.entries(icons).map(([name, icon]) => site.social[name]
  : `<span role="img" aria-label="${name} (profile not configured)" title="${name}">${svg(icon)}</span>`).join('');
 const brand = '<a href="index.html" class="brand">› OUT OF ZARATE ›_</a>';
 function page(title, body) {
- return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} | Out of Zarate</title><link rel="stylesheet" href="assets/site.css"></head><body><header>${brand}<nav aria-label="Main"><a href="videos.html">Videos</a><a href="essays.html">Essays</a><a href="search.html" aria-label="Search">${svg('<g fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></g>')}</a></nav></header><main>${body}</main><footer><div>${brand}<br><small>Scams. Society. Power. Human nature.</small></div><nav aria-label="Social media">${social}</nav></footer></body></html>`;
+ return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} | Out of Zarate</title><link rel="stylesheet" href="assets/site.css"></head><body><header>${brand}<nav aria-label="Main"><a href="index.html">Home</a><a href="videos.html">Videos</a><a href="essays.html">Essays</a></nav></header><main>${body}</main><footer><div>${brand}<br><small>Scams. Society. Power. Human nature.</small></div><nav aria-label="Social media">${social}</nav></footer></body></html>`;
 }
 function write(name, html) {
  const path = 'docs/' + name;
@@ -46,15 +46,13 @@ const posts = fs.readdirSync('docs').filter(f=>/^essay-.*\.html$/.test(f)).map(f
 }).sort((a,b)=>b.date.localeCompare(a.date)||a.target.localeCompare(b.target));
 const rows = items => '<div class="rows">'+items.map(p=>`<a href="${p.target}"><b aria-hidden="true">▤</b> ${esc(p.title)} ${p.date ? `<time datetime="${p.date}">${formatDate(p.date)}</time>` : ""}</a>`).join('')+'</div>';
 const card = v => `<a href="video-${v.id}.html"><img src="assets/${v.id}.png" alt=""><strong>${esc(v.title)}</strong></a>`;
-const cards = '<div class="cards">'+site.videos.map(card).join('')+'</div>';
+const cards = videos => '<div class="cards">'+videos.map(card).join('')+'</div>';
 const archive = (title,body)=>`<section class="archive"><h1>// ${esc(title)}</h1>${body}</section>`;
 for (const [name,desc] of Object.entries(topics)) write('topic-'+name+'.html',page(name,archive(name,'<p>'+desc+'</p>'+rows(posts.filter(p=>p.topic===name)))));
 for (const v of site.videos) write('video-'+v.id+'.html',page(v.title,`<article><p class="meta"><a href="videos.html">Videos</a> / Case notes</p><h1>${esc(v.title)}</h1><img width="640" src="assets/${v.id}.png" alt=""><p>${esc(v.summary)}</p>${v.url?`<a class="button" href="${esc(v.url)}">▶ Watch video</a>`:'<p class="meta">Sample entry · Video not published yet.</p>'}</article>`));
-write('videos.html',page('Videos',archive('Videos',cards)));
+write('videos.html',page('Videos',archive('Videos',cards(site.videos))));
 write('essays.html',page('Essays',archive('Essays',rows(posts))));
-const searchRows = rows(posts.concat(site.videos.map(v=>({target:'video-'+v.id+'.html',title:v.title}))));
-write('search.html',page('Search',archive('Search','<label for="query">Find essays and videos by title</label><input id="query" type="search" autofocus>'+searchRows+'<p id="empty" hidden>No matching titles.</p><script src="assets/search.js"></script>')));
-write('index.html',page('Home',`<section class="hero"><h1>› HOW THE SYSTEM<br>GETS EXPLOITED.</h1><p>Real cases. Incentives. Human nature.</p><a class="button" href="video-${site.videos[0].id}.html">▶ Watch Latest</a></section><section><h2>// Latest Videos</h2>${cards}</section><section class="pattern"><img src="assets/eye.png" alt="An eye engraved on currency"><div><h2>// THE PATTERN</h2><p>Different years. Different people.<br>The same incentives.</p>A look at the systems, loopholes and human behaviors that keep producing the same stories — over and over again.</div></section><section><h2 class="rule">// TOPICS</h2><div class="topics">${Object.entries(topics).map(([n,d])=>`<a href="topic-${n}.html"><img src="assets/${n.toLowerCase()}.png" alt=""><h3>${n}</h3><p>${d}</p></a>`).join('')}</div></section><section class="latest"><div class="bar"><h2>// Latest Essays</h2><a href="essays.html">All Essays →</a></div>${rows(posts.slice(0,3))}</section>`));
+write('index.html',page('Home',`<section class="hero"><h1>› HOW THE SYSTEM<br>GETS EXPLOITED.</h1><p>Real cases. Incentives. Human nature.</p><a class="button" href="video-${site.videos[0].id}.html">▶ Watch Latest</a></section><section><h2>// Latest Videos</h2>${cards(site.videos.slice(0,3))}</section><section class="pattern"><img src="assets/eye.png" alt="An eye engraved on currency"><div><h2>// THE PATTERN</h2><p>Different years. Different people.<br>The same incentives.</p>A look at the systems, loopholes and human behaviors that keep producing the same stories — over and over again.</div></section><section><h2 class="rule">// TOPICS</h2><div class="topics">${Object.entries(topics).map(([n,d])=>`<div><img src="assets/${n.toLowerCase()}.png" alt=""><h3>${n}</h3><p>${d}</p></div>`).join('')}</div></section><section class="latest"><div class="bar"><h2>// Latest Essays</h2><a href="essays.html">All Essays →</a></div>${rows(posts.slice(0,3))}</section>`));
 console.log(`Published ${count} new essays; ${posts.length} in archive.`);
 
 

@@ -1,4 +1,4 @@
-﻿# Out of Zarate
+# Out of Zarate
 
 Static personal blog. Open [the homepage](docs/index.html) directly; there is no runtime server or database.
 
@@ -10,7 +10,7 @@ Static personal blog. Open [the homepage](docs/index.html) directly; there is no
 
 For first deployment, select **Settings → Pages → Build and deployment → Source → GitHub Actions**. The workflow needs permission to write to main. Re-run it after enabling Pages if needed.
 
-Existing essay HTML and its published metadata are never regenerated during normal builds. Editing or deleting the Markdown source does not change a published essay. To deliberately issue a correction, remove just its generated HTML locally and rebuild before committing. Keep docs under version control. Archive, topic, search, and home pages refresh when their content changes. The front page displays the three newest essays by publication date, not file modification time.
+Existing essay HTML and its published metadata are never regenerated during normal builds. Editing or deleting the Markdown source does not change a published essay. To deliberately issue a correction, remove just its generated HTML locally and rebuild before committing. Keep docs under version control. Archive, topic, and home pages refresh when their content changes. The front page displays the three newest essays by publication date, not file modification time.
 
 ## Media and profiles
 
