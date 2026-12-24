@@ -49,3 +49,11 @@ footer { margin-top: clamp(1.5rem, 4vw, 2.75rem); padding-block: 1.25rem; }
 @container (width < 29rem) {
   .topics { padding-block: 1.25rem 1.75rem; }
 }
+.brand:is(:hover, :focus-visible),
+.hero .button:is(:hover, :focus-visible),
+.latest .rows a:is(:hover, :focus-visible) {
+  text-decoration: none;
+}
+.latest .rows a:is(:hover, :focus-visible) .entry-title {
+  text-decoration: underline;
+}

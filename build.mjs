@@ -44,7 +44,7 @@ const posts = fs.readdirSync('docs').filter(f=>/^essay-.*\.html$/.test(f)).map(f
  if (!record) throw Error('Missing published metadata in '+f);
  return JSON.parse(Buffer.from(record[1],'base64').toString());
 }).sort((a,b)=>b.date.localeCompare(a.date)||a.target.localeCompare(b.target));
-const rows = items => '<div class="rows">'+items.map(p=>`<a href="${p.target}"><b aria-hidden="true">▤</b> ${esc(p.title)} ${p.date ? `<time datetime="${p.date}">${formatDate(p.date)}</time>` : ""}</a>`).join('')+'</div>';
+const rows = items => '<div class="rows">'+items.map(p=>`<a href="${p.target}"><b aria-hidden="true">▤</b> <span class="entry-title">${esc(p.title)}</span> ${p.date ? `<time datetime="${p.date}">${formatDate(p.date)}</time>` : ""}</a>`).join('')+'</div>';
 const card = v => `<a href="video-${v.id}.html"><img src="assets/${v.id}.png" alt=""><strong>${esc(v.title)}</strong></a>`;
 const cards = videos => '<div class="cards">'+videos.map(card).join('')+'</div>';
 const archive = (title,body)=>`<section class="archive"><h1>// ${esc(title)}</h1>${body}</section>`;
